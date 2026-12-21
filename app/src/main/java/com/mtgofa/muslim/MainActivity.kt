@@ -129,6 +129,7 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         Settings.init(this)
+        if (savedInstanceState == null) com.mtgofa.muslim.data.Rating.countOpen()
         openMushaf.value = intent?.getBooleanExtra("openMushaf", false) == true
         openPage.value = intent?.getIntExtra("page", 0) ?: 0
         openWird.value = intent?.getLongExtra("wird", 0L) ?: 0L
@@ -203,6 +204,13 @@ private fun App(openMushaf: MutableStateFlow<Boolean>, openPage: MutableStateFlo
     }
 
     BackHandler(stack.size > 1) { pop() }
+
+    // back on the home screen after using something: a polite moment to ask for a Play rating
+    var depth by remember { mutableStateOf(1) }
+    LaunchedEffect(stack.size) {
+        if (stack.size == 1 && depth > 1) (ctx as? android.app.Activity)?.let { com.mtgofa.muslim.data.Rating.maybeAsk(it) }
+        depth = stack.size
+    }
 
     // the app crashed last time: offer to send the report, which is the only way we learn why.
     // It stays on the phone until it has gone out (also reachable from the feedback page).

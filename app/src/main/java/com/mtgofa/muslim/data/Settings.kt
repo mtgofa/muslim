@@ -247,4 +247,18 @@ object Settings {
     var onboarded: Boolean
         get() = sp.getBoolean("onboarded", false)
         set(v) = edit { putBoolean("onboarded", v) }
+
+    // ---- rating (Play in-app review) -----------------------------------------------------
+    /** when the app was first opened (epoch ms), 0 = not recorded yet */
+    var firstOpen: Long
+        get() = sp.getLong("firstOpen", 0L)
+        set(v) = edit { putLong("firstOpen", v) }
+    /** times the app was opened */
+    var opens: Int
+        get() = sp.getInt("opens", 0)
+        set(v) = edit { putInt("opens", v) }
+    /** last time the rating sheet was asked for (epoch ms), 0 = never */
+    var reviewAsked: Long
+        get() = sp.getLong("reviewAsked", 0L)
+        set(v) = edit { putLong("reviewAsked", v) }
 }

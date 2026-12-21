@@ -22,8 +22,8 @@ android {
         applicationId = "com.mtgofa.muslim"
         minSdk = 26
         targetSdk = 36
-        versionCode = 70
-        versionName = "1.0.68"
+        versionCode = 71
+        versionName = "1.0.69"
         vectorDrawables { useSupportLibrary = true }
         // auto-update source (GitHub Releases latest). Works for a PUBLIC repo without any
         // token; leave empty to disable. The release "name" must carry " (code N)".
@@ -104,4 +104,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-service:2.8.6")
     implementation("androidx.media3:media3-exoplayer:1.4.1")
     implementation("androidx.media3:media3-session:1.4.1")
+    // the Play rating sheet shown inside the app (does nothing on copies not installed from Play)
+    implementation("com.google.android.play:review:2.0.2")
 }

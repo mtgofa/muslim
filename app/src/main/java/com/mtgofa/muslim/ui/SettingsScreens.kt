@@ -71,6 +71,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.draw.alpha
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -180,6 +181,8 @@ fun SettingsScreen(
             }
             SectionTitle("التطبيق")
             Card(Modifier.padding(horizontal = 16.dp), padding = PaddingValues(vertical = 4.dp)) {
+                SettingRow("قيّم التطبيق", "تقييمك على Google Play يساعد غيرك أن يجده", Icons.Rounded.Star, { com.mtgofa.muslim.data.Rating.openStore(ctx) }) { Chevron() }
+                RowDivider()
                 SettingRow("أرسل ملاحظة أو أبلغ عن مشكلة", "يفتح بريدك لإرسال الرسالة", Icons.Rounded.Email, onFeedback) { Chevron() }
                 RowDivider()
                 SettingRow("حول التطبيق", "الإصدار ${BuildConfig.VERSION_NAME}", Icons.Rounded.SystemUpdate, onAbout) { Chevron() }
